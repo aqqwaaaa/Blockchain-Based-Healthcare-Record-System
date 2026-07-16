@@ -1,0 +1,243 @@
+/*  Ensure Sidebar & Main Content Adjust */
+.dashboard-container {
+  display: flex;
+  flex-direction: row;
+  height: 100vh;
+}
+
+/*  Sidebar Stays on the Left */
+.sidebar {
+  width: 250px;
+  min-width: 250px;
+  background: #111;
+  padding: 20px;
+  transition: width 0.3s ease;
+  color: white !important;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: center;
+  padding-top: 60px;
+  gap: 50px; 
+}
+
+/*  Sidebar Links */
+.sidebar a {
+  display: block;
+  font-size: 16px;
+  color: #00aaff;
+  text-decoration: none;
+  padding: 10px 0;
+  width: 100%;
+  text-align: center;
+  border-radius: 5px;
+  transition: 0.3s;
+}
+
+.sidebar a:hover {
+  background: #00aaff;
+  color: black;
+}
+
+/*  Sidebar Title */
+.sidebar h1 {
+  font-size: 24px;
+  margin-bottom: 50px !important;
+}
+
+/*  Remove Bullet Points from Sidebar */
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/*  Responsive Sidebar (Collapses on Small Screens) */
+@media (max-width: 768px) {
+  .sidebar {
+    width: 60px;
+    min-width: 60px;
+  }
+
+  .sidebar a {
+    font-size: 14px;
+    text-align: center;
+    padding: 10px;
+  }
+}
+
+/*  Main Content Area */
+.main-content {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  text-align: center;
+}
+
+/*  Content Box (Upload/Retrieve Forms) */
+.content-area {
+  width: 40%;
+  max-width: 600px;
+  background: #222;
+  padding: 40px;
+  border-radius: 10px;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+  text-align: center;
+}
+
+/*  Responsive Content Box */
+@media (max-width: 768px) {
+  .content-area {
+    width: 80%;
+    padding: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .content-area {
+    width: 95%;
+  }
+}
+
+/*  Button Styles */
+button {
+  width: 100%;
+  max-width: 200px;
+  padding: 10px;
+  border: none;
+  border-radius: 5px;
+  background: linear-gradient(90deg, #00aaff, #0077ff);
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease-in-out;
+}
+
+button:hover {
+  background: linear-gradient(90deg, #0077ff, #0055ff);
+  transform: scale(1.05);
+}
+
+/*  Input Fields */
+input[type="file"],
+input[type="text"] {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 10px;
+  border-radius: 5px;
+  border: 1px solid #00aaff !important;
+  background: #222 !important;
+  color: white !important;
+}
+
+input::placeholder {
+  color: #888 !important;
+}
+
+/*  File Input Styling */
+input[type="file"]::-webkit-file-upload-button {
+  background: linear-gradient(90deg, #00aaff, #0077ff);
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+input[type="file"]::-webkit-file-upload-button:hover {
+  background: linear-gradient(90deg, #0077ff, #0055ff);
+  transform: scale(1.05);
+}
+
+/*  Dark Mode Theme */
+body {
+  background-color: #1b1919 !important;
+  color: white !important;
+}
+
+/*  General Content Styling */
+.content {
+  background-color: #1e1e1e;
+  padding: 20px;
+  border-radius: 10px;
+}
+
+.ipfs-hash {
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  text-align: center;
+  max-width: 100%;
+  margin-top: 10px;
+  padding: 5px;
+}
+
+/*  Full-screen loading container with fade-out effect */
+.loading-screen {
+  position: fixed; /* Covers the entire screen */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-image: url("./assets/loadingbg1.jpg"); /* ✅ Only loading screen has BG */
+  background-size: cover;
+  background-position: center;
+  color: white;
+  font-size: 24px;
+  flex-direction: column;
+  text-align: center;
+  z-index: 1000; /* Ensure it appears above everything */
+  opacity: 1;
+  transition: opacity 1s ease-out; /* Fade-out effect */
+}
+
+/*  Optional: Semi-transparent overlay for better text visibility */
+.loading-screen::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5); /* Dark overlay */
+  z-index: 0;
+}
+
+/*  Ensure text & spinner appear above the overlay */
+.loading-screen h1,
+.loading-screen .spinner {
+  position: relative;
+  z-index: 1;
+}
+
+/*  Fade out effect when loading screen disappears */
+.fade-out {
+  opacity: 0;
+  pointer-events: none; /* Prevents interaction during fade */
+}
+
+/*  Animated spinner */
+.spinner {
+  width: 50px;
+  height: 50px;
+  border: 5px solid rgba(255, 255, 255, 0.3);
+  border-top: 5px solid #00aaff;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-top: 20px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}

@@ -1,0 +1,10 @@
+ACCOUNT ADDRESS
+0x6Ff639D1e52d93aA91cCec45f0607810997dfB7d
+PRIVATE KEY
+0x1576bcbd749ed32221f9de55ca02853a12cadd61acba3a4971675cb1eaa9afc3
+
+
+
+Contract Address:
+Deploying HealthRecord contract...
+HealthRecord deployed to: 0xB3Dd26F5008Ae5804E9Ac5Ec240678c8460FcF5C

@@ -1,0 +1,4 @@
+Patient: John Doe
+Diagnosis: Flu
+Date: 2024-03-03
+Doctor: Dr. Smith
